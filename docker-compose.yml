@@ -104,15 +104,13 @@ services:
   # (capitulo 8, Guideline 3 y Guideline 5).
   mongodb:
     image: mongo:7
+    # --quiet: sin esto MongoDB escribe una linea por cada conexion que se abre
+    # y se cierra, y llena la pantalla de ruido.
+    command: ["mongod", "--quiet"]
     volumes:
       - datos-mongo:/data/db
     ports:
       - "27017:27017"
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
 
   # Servidor de correo de prueba: recoge los correos en una bandeja web en lugar
   # de enviarlos de verdad.
@@ -238,7 +236,9 @@ services:
     ports:
       - "3006:3006"
     depends_on:
-      mongodb: { condition: service_healthy }
+      # Simple a proposito: ms-pagos reintenta la conexion por su cuenta hasta
+      # que MongoDB responde, asi que no hace falta esperar a que este listo.
+      - mongodb
     restart: unless-stopped
 
   # ---------------------------------------------------------------- entrada

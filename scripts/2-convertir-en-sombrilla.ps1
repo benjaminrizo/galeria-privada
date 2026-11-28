@@ -125,6 +125,41 @@ un subsistema entero, y los dos igual de faciles.
 "@
 [System.IO.File]::WriteAllText('COMO-CLONAR.md', $texto, (New-Object System.Text.UTF8Encoding $false))
 
+# --------------------------------------------- la CI del sombrilla cambia
+# Hasta ahora recorria las carpetas de los servicios. Esas carpetas ya no
+# estan aqui, y cada repositorio trae la suya. Al sombrilla solo le queda
+# comprobar que el docker-compose que los integra es valido.
+$ci = @"
+# Integracion continua del repositorio sombrilla.
+#
+# Aqui no hay codigo de servicios: cada uno tiene su propio repositorio y su
+# propia CI. Lo unico que se comprueba aqui es que el docker-compose que los
+# integra siga siendo valido.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar los archivos de docker-compose
+        run: |
+          docker compose config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml config --quiet
+"@
+New-Item -ItemType Directory -Force -Path ".github/workflows" | Out-Null
+[System.IO.File]::WriteAllText(
+  (Join-Path (Get-Location) ".github/workflows/ci.yml"), $ci, (New-Object System.Text.UTF8Encoding $false))
+Write-Host "  .github/workflows/ci.yml: ahora solo valida el docker-compose" -ForegroundColor Green
+
 & git add -A
 & git commit -q -m "Convierte el repositorio en el sombrilla: el codigo de cada componente pasa a su propio repositorio"
 

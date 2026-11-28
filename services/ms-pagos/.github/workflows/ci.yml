@@ -1,0 +1,39 @@
+# Integración continua de ms-pagos (capítulo 8, Guideline 9).
+#
+# Ninguna rama se mezcla en main sin que esto pase en verde.
+# Para que sea obligatorio hay que activar la protección de rama en GitHub:
+# Settings -> Branches -> Add rule sobre main, marcando
+# "Require status checks to pass before merging".
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache-dependency-path: go.mod
+
+      - name: Resolver dependencias
+        run: go mod tidy
+
+      - name: Análisis estático
+        run: |
+          go vet ./...
+          test -z "$(gofmt -l .)" || { echo "Hay archivos sin formatear:"; gofmt -l .; exit 1; }
+
+      - name: Pruebas
+        run: go test -cover ./...
+
+      - name: Construir la imagen de producción
+        run: docker build --target prod -t ms-pagos:ci .

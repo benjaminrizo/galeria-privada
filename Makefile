@@ -48,7 +48,7 @@ migrate: ## Las migraciones se aplican solas al arrancar cada servicio
 contratos: ## Exporta el OpenAPI de cada servicio a su docs/api.yml (con el sistema levantado)
 	bash scripts/exportar-contratos.sh
 
-clonar:  ## Clona los 8 repositorios de los componentes
+clonar:  ## Clona los 8 repositorios de los componentes (en Windows: scripts\clonar.ps1)
 	bash scripts/clonar.sh
 
 help:    ## Muestra esta ayuda

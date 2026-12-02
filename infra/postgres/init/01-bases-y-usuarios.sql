@@ -1,6 +1,6 @@
 -- Una base de datos por servicio, cada una con su propio usuario (RNF-15, ADR 0003).
--- Un servicio solo tiene credenciales de su base, así que no puede leer las
--- tablas de otro aunque compartan el mismo contenedor de PostgreSQL.
+-- Un servicio solo tiene credenciales de su base, así que no puede ni
+-- conectarse a la de otro, aunque compartan el mismo contenedor de PostgreSQL.
 --
 -- Este script lo ejecuta PostgreSQL la primera vez que se crea el volumen.
 
@@ -21,20 +21,35 @@ CREATE DATABASE notificaciones_db OWNER notificaciones_user;
 \connect auth_db
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 GRANT ALL ON SCHEMA public TO auth_user;
+-- Solo su dueño puede ni siquiera conectarse: por defecto PostgreSQL deja
+-- conectar a cualquiera, y eso dejaba el aislamiento a medias.
+REVOKE CONNECT ON DATABASE auth_db FROM PUBLIC;
 
 \connect galerias_db
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 GRANT ALL ON SCHEMA public TO galerias_user;
+-- Solo su dueño puede ni siquiera conectarse: por defecto PostgreSQL deja
+-- conectar a cualquiera, y eso dejaba el aislamiento a medias.
+REVOKE CONNECT ON DATABASE galerias_db FROM PUBLIC;
 
 \connect media_db
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 GRANT ALL ON SCHEMA public TO media_user;
+-- Solo su dueño puede ni siquiera conectarse: por defecto PostgreSQL deja
+-- conectar a cualquiera, y eso dejaba el aislamiento a medias.
+REVOKE CONNECT ON DATABASE media_db FROM PUBLIC;
 
 \connect seleccion_db
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 GRANT ALL ON SCHEMA public TO seleccion_user;
+-- Solo su dueño puede ni siquiera conectarse: por defecto PostgreSQL deja
+-- conectar a cualquiera, y eso dejaba el aislamiento a medias.
+REVOKE CONNECT ON DATABASE seleccion_db FROM PUBLIC;
 
 \connect notificaciones_db
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 GRANT ALL ON SCHEMA public TO notificaciones_user;
+-- Solo su dueño puede ni siquiera conectarse: por defecto PostgreSQL deja
+-- conectar a cualquiera, y eso dejaba el aislamiento a medias.
+REVOKE CONNECT ON DATABASE notificaciones_db FROM PUBLIC;
 

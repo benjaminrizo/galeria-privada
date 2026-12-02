@@ -76,6 +76,15 @@ if ($actual -notmatch 'Repositorio sombrilla') {
 }
 
 # ------------------------------------------------------- instrucciones de uso
+# La direccion del sombrilla depende de donde acabe: si se queda en su cuenta
+# actual, es la de origin; si se mueve, la de la organizacion. Las
+# instrucciones que se escriben abajo tienen que apuntar a la correcta.
+if ($DejarSombrillaDondeEsta) {
+    $urlSombrilla = (& git remote get-url origin) -replace '\.git$', ''
+} else {
+    $urlSombrilla = "https://github.com/$Org/$Nombre"
+}
+
 $filas = ($rutas | ForEach-Object {
     $n = Split-Path $_ -Leaf
     "| [$n](https://github.com/$Org/$n) | se clona en ``$_`` |"
@@ -92,9 +101,9 @@ documentacion y la infraestructura.
 ## Levantar todo desde cero
 
 ``````
-git clone https://github.com/$Org/$Nombre.git
+git clone $urlSombrilla.git
 cd $Nombre
-bash scripts/clonar.sh $Org     # trae los 8 repositorios
+powershell -ExecutionPolicy Bypass -File scripts\clonar.ps1 $Org     # trae los 8 repositorios
 make start                      # levanta el sistema completo
 ``````
 
@@ -104,7 +113,7 @@ Si no tienes ``make``, el equivalente es ``docker compose up -d --build``.
 
 | Repositorio | Donde se monta |
 |---|---|
-| [$Nombre](https://github.com/$Org/$Nombre) | este: docker-compose, documentacion e infraestructura |
+| [$Nombre]($urlSombrilla) | este: docker-compose, documentacion e infraestructura |
 $filas
 
 ## Trabajar en un servicio
@@ -201,6 +210,6 @@ if ($LASTEXITCODE -ne 0) { Write-Host "Fallo el push del sombrilla." -Foreground
 
 Write-Host ""
 Write-Host "Listo. Los 9 repositorios:" -ForegroundColor Green
-Write-Host "  https://github.com/$Org/$Nombre   (sombrilla)" -ForegroundColor Green
+Write-Host "  $urlSombrilla   (sombrilla)" -ForegroundColor Green
 foreach ($r in $rutas) { Write-Host "  https://github.com/$Org/$(Split-Path $r -Leaf)" }
 Write-Host "`nComprueba que todo sigue funcionando con: make start" -ForegroundColor Yellow

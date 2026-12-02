@@ -128,35 +128,54 @@ Todo el diseño está en [`docs/`](docs/):
 - [ADRs](docs/ADRs/) · las decisiones de arquitectura
 - [Implementación](docs/Implementacion/README.md) · cómo está construido y cómo se corresponde con el diseño
 
-## Publicar el backlog como Issues
+## El backlog como Issues
 
-El backlog vive como Issues de GitHub Projects. El texto de cada una está en
-[`docs/Backlog/issues/`](docs/Backlog/issues/) y se publican con:
+El backlog vive como **47 Issues** de este repositorio: 8 épicas, 20 historias
+de usuario y 19 historias técnicas. El texto de cada una está versionado en
+[`docs/Backlog/issues/`](docs/Backlog/issues/), y
+[`manifest.tsv`](docs/Backlog/manifest.tsv) dice qué etiquetas y qué hito le
+toca a cada una.
 
-```bash
-./scripts/publicar-en-github.sh benjaminrizo/galeria-privada CapitanFantastico
-```
+Las Issues no se escriben a mano: se generan desde esos archivos, así que el
+backlog es reproducible y no puede desincronizarse de la documentación.
 
-Ese script sube el código, comparte el repositorio con el colaborador y crea
-las 40 Issues (8 épicas, 20 historias de usuario y 12 historias técnicas) en un
-GitHub Project. Necesita [GitHub CLI](https://cli.github.com) con sesión
-iniciada y el permiso de proyectos:
-
-```bash
+```powershell
 gh auth login
-gh auth refresh -s project,read:project
+powershell -ExecutionPolicy Bypass -File docs\Backlog\limpiar-y-reparar.ps1 benjaminrizo/galeria-privada
 ```
+
+Ese comando crea las que falten y corrige el cuerpo, las etiquetas y el hito de
+las que ya existan. Es repetible: ejecutarlo dos veces no duplica nada.
+
+Para revisar sin tocar nada, se le añade `-SoloMirar` al final.
+
+### Compartir el repositorio
+
+El usuario de GitHub del profesor es **`CapitanFantastico`**. Para darle acceso:
+*Settings → Collaborators → Add people*.
 
 ## Estructura
+
+Este es el **repositorio sombrilla**. No contiene el código de los servicios:
+cada uno vive en su propio repositorio y aquí está ignorado por `.gitignore`.
+Cómo traerlos está en [COMO-CLONAR.md](COMO-CLONAR.md).
+
+```
+docker-compose.yml      el sistema completo
+docker-compose.dev.yml  el modo desarrollo, con recarga en caliente
+Makefile                los comandos del sistema (make help)
+api.http                peticiones de prueba para REST Client
+docs/                   todo el diseño
+infra/                  una base de datos y un usuario por servicio
+scripts/                clonar los componentes y exportar los contratos
+```
+
+Y estas carpetas se llenan al clonar los componentes:
 
 ```
 gateway/            API Gateway
 services/           los seis microservicios
 frontend/           React + Vite, servido por nginx
-infra/              una base de datos y un usuario por servicio
-scripts/            publicación en GitHub
-docs/               todo el diseño
-docker-compose.yml  el sistema completo
 ```
 
 ## Integrantes

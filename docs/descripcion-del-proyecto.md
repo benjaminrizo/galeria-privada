@@ -109,7 +109,7 @@ El sistema está diseñado con **arquitectura de microservicios**, siguiendo el 
 - [x] Descripción del proyecto
 - [x] Actores y JTBDs
 - [x] Job stories
-- [x] Backlog (épicas, historias de usuario, historias técnicas) — el texto de cada issue está en `docs/Backlog/issues/`; se publican con `scripts/publicar-en-github.sh`
+- [x] Backlog (épicas, historias de usuario, historias técnicas) — el texto de cada issue está en `docs/Backlog/issues/`; se publican con `docs/Backlog/limpiar-y-reparar.ps1`
 - [x] Diagramas de secuencia
 - [x] Queries y Actions
 - [x] Requerimientos (funcionales y no funcionales)

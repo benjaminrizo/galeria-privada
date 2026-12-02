@@ -19,3 +19,16 @@ Thumbs.db
 
 # Paquetes temporales de verificacion
 *.tar.gz
+
+# --- Repositorio sombrilla ---------------------------------------------
+# El codigo de cada componente vive en su propio repositorio. Aqui se
+# clona (scripts/clonar.sh) pero no se versiona, para que no haya dos
+# copias de la misma historia.
+services/ms-auth/
+services/ms-galerias/
+services/ms-media/
+services/ms-seleccion/
+services/ms-notificaciones/
+services/ms-pagos/
+gateway/
+frontend/

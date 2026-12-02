@@ -18,7 +18,12 @@
 param(
     [Parameter(Mandatory = $true)][string]$Org,
     [string]$Nombre = 'galeria-privada',
-    [ValidateSet('public', 'private')][string]$Visibilidad = 'public'
+    [ValidateSet('public', 'private')][string]$Visibilidad = 'public',
+    # Con esto el sombrilla se queda donde esta (por ejemplo en la cuenta
+    # personal de quien lo creo) en vez de moverse a la organizacion. Util si
+    # nadie ha transferido el repositorio: asi no se crea uno nuevo vacio y los
+    # issues no se quedan atras.
+    [switch]$DejarSombrillaDondeEsta
 )
 
 $ErrorActionPreference = 'Continue'
@@ -165,15 +170,33 @@ Write-Host "  .github/workflows/ci.yml: ahora solo valida el docker-compose" -Fo
 
 # ------------------------------------------------------------ publicar
 Write-Host "`nPublicando el sombrilla..." -ForegroundColor Cyan
-& gh api "repos/$Org/$Nombre" 2>&1 | Out-Null
-if ($LASTEXITCODE -ne 0) {
-    & gh repo create "$Org/$Nombre" "--$Visibilidad" --description "Galeria Privada: repositorio sombrilla con docker-compose, documentacion e infraestructura" 2>&1 | Out-Null
-    Write-Host "  repositorio creado (si querias conservar los 40 issues, habria que transferir el antiguo)" -ForegroundColor Yellow
+if ($DejarSombrillaDondeEsta) {
+    Write-Host "  el sombrilla se queda en $(& git remote get-url origin)" -ForegroundColor Cyan
+    & git push origin main
+} else {
+    & gh api "repos/$Org/$Nombre" 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host ""
+        Write-Host "  AVISO: no existe https://github.com/$Org/$Nombre" -ForegroundColor Yellow
+        Write-Host "  Si lo creo ahora nacera vacio, y los issues se quedaran en el" -ForegroundColor Yellow
+        Write-Host "  repositorio de origen. Lo normal es transferirlo primero a la" -ForegroundColor Yellow
+        Write-Host "  organizacion (Settings -> Danger Zone -> Transfer ownership)." -ForegroundColor Yellow
+        Write-Host ""
+        Write-Host "  O dejar el sombrilla donde esta, repitiendo el comando con:" -ForegroundColor Yellow
+        Write-Host "    -DejarSombrillaDondeEsta" -ForegroundColor Yellow
+        Write-Host ""
+        $r = Read-Host "  Crear uno nuevo vacio de todas formas? (escribe SI para continuar)"
+        if ($r -ne 'SI') {
+            Write-Host "  Cancelado. Los cambios locales ya estan hechos, solo falta subirlos." -ForegroundColor Cyan
+            exit
+        }
+        & gh repo create "$Org/$Nombre" "--$Visibilidad" --description "Galeria Privada: repositorio sombrilla con docker-compose, documentacion e infraestructura" 2>&1 | Out-Null
+    }
+    & git remote rename origin antiguo 2>&1 | Out-Null
+    & git remote remove origin 2>&1 | Out-Null
+    & git remote add origin "https://github.com/$Org/$Nombre.git" 2>&1 | Out-Null
+    & git push -u origin main
 }
-& git remote rename origin antiguo 2>&1 | Out-Null
-& git remote remove origin 2>&1 | Out-Null
-& git remote add origin "https://github.com/$Org/$Nombre.git" 2>&1 | Out-Null
-& git push -u origin main
 if ($LASTEXITCODE -ne 0) { Write-Host "Fallo el push del sombrilla." -ForegroundColor Red; exit 1 }
 
 Write-Host ""

@@ -211,11 +211,18 @@ services:
       DB_USER: notificaciones_user
       DB_PASSWORD: notificaciones_pass
       DB_NAME: notificaciones_db
-      SMTP_HOST: mailpit
-      SMTP_PORT: 1025
-      # Mailpit es un servidor de prueba: su certificado no está firmado por nadie.
-      SMTP_TLS_ESTRICTO: "false"
-      CORREO_REMITENTE: Galería Privada <no-responder@galeria.local>
+      # Por defecto los correos van a Mailpit, que los recoge en una bandeja
+      # web sin mandarlos de verdad. Para enviar correos reales basta con
+      # poner estas variables en el archivo .env: no hay que tocar codigo.
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SEGURO: ${SMTP_SEGURO:-false}
+      SMTP_USUARIO: ${SMTP_USUARIO:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      # Mailpit es un servidor de prueba: su certificado no está firmado por
+      # nadie. Con un servidor real esto se pone en true.
+      SMTP_TLS_ESTRICTO: ${SMTP_TLS_ESTRICTO:-false}
+      CORREO_REMITENTE: ${CORREO_REMITENTE:-Galería Privada <no-responder@galeria.local>}
     ports:
       - "3005:3005"
     depends_on:

@@ -1,52 +1,65 @@
-# Como clonar y levantar el sistema
+# Cómo clonar y levantar el sistema
 
-Este es el **repositorio sombrilla** (umbrella project). No contiene el codigo
-de los servicios: cada uno vive en su propio repositorio y cada equipo lo
-despliega por su cuenta. Aqui estan el `docker-compose` que los integra, la
-documentacion y la infraestructura.
+Este es el **repositorio sombrilla**. No contiene el código de los servicios:
+cada uno vive en su propio repositorio y cada equipo lo despliega por su
+cuenta. Aquí están el `docker-compose` que los integra, la documentación y la
+infraestructura.
 
 ## Levantar todo desde cero
 
 ```
 git clone https://github.com/benjaminrizo/galeria-privada.git
 cd galeria-privada
-powershell -ExecutionPolicy Bypass -File scripts\clonar.ps1 galeria-privada     # trae los 8 repositorios
-make start                      # levanta el sistema completo
+powershell -ExecutionPolicy Bypass -File scripts\clonar.ps1 galeria-privada
+docker compose up -d --build
 ```
 
-Si no tienes `make`, el equivalente es `docker compose up -d --build`.
+El tercer comando trae los 8 repositorios de los componentes. En Linux o macOS
+es `bash scripts/clonar.sh galeria-privada`.
+
+La primera vez tarda bastante: compila seis imágenes de Node, una de Go, y crea
+las bases de datos.
+
+Cuando termine:
+
+| Dirección | Qué es |
+|---|---|
+| **http://localhost:9080** | **La aplicación.** Todo entra por aquí |
+| http://localhost:8081 | Panel de Traefik: qué rutas hay y si responden |
+| http://localhost:9080/docs | Contrato OpenAPI del gateway |
+| http://localhost:8025 | Bandeja de correo de prueba |
+| http://localhost:15672 | Panel de RabbitMQ (`galeria` / `galeria`) |
+
+Si tienes `make`, los mismos comandos son `make clonar` y `make start`, y
+`make help` lista el resto.
 
 ## Los repositorios del sistema
 
-| Repositorio | Donde se monta |
+| Repositorio | Dónde se monta |
 |---|---|
-| [galeria-privada](https://github.com/benjaminrizo/galeria-privada) | este: docker-compose, documentacion e infraestructura |
-| [ms-auth](https://github.com/galeria-privada/ms-auth) | se clona en `services/ms-auth` |
-| [ms-galerias](https://github.com/galeria-privada/ms-galerias) | se clona en `services/ms-galerias` |
-| [ms-media](https://github.com/galeria-privada/ms-media) | se clona en `services/ms-media` |
-| [ms-seleccion](https://github.com/galeria-privada/ms-seleccion) | se clona en `services/ms-seleccion` |
-| [ms-notificaciones](https://github.com/galeria-privada/ms-notificaciones) | se clona en `services/ms-notificaciones` |
-| [ms-pagos](https://github.com/galeria-privada/ms-pagos) | se clona en `services/ms-pagos` |
-| [gateway](https://github.com/galeria-privada/gateway) | se clona en `gateway` |
-| [frontend](https://github.com/galeria-privada/frontend) | se clona en `frontend` |
+| [galeria-privada](https://github.com/benjaminrizo/galeria-privada) | este: docker-compose, documentación e infraestructura |
+| [ms-auth](https://github.com/galeria-privada/ms-auth) | `services/ms-auth` |
+| [ms-galerias](https://github.com/galeria-privada/ms-galerias) | `services/ms-galerias` |
+| [ms-media](https://github.com/galeria-privada/ms-media) | `services/ms-media` |
+| [ms-seleccion](https://github.com/galeria-privada/ms-seleccion) | `services/ms-seleccion` |
+| [ms-notificaciones](https://github.com/galeria-privada/ms-notificaciones) | `services/ms-notificaciones` |
+| [ms-pagos](https://github.com/galeria-privada/ms-pagos) | `services/ms-pagos` |
+| [gateway](https://github.com/galeria-privada/gateway) | `gateway` |
+| [frontend](https://github.com/galeria-privada/frontend) | `frontend` |
 
 ## Trabajar en un servicio
 
 Cada componente es un repositorio completo, con su propio `Makefile` y su
-propio `docker-compose`, asi que se puede trabajar en el **sin levantar el
+propio `docker-compose`, así que se puede trabajar en él **sin levantar el
 sistema entero**:
 
 ```
 cd services/ms-auth
-make start      # solo este servicio y su base de datos
-make test
+docker compose up -d --build    # solo este servicio y su base de datos
 ```
 
-Y para trabajar sobre el sistema completo con recarga en caliente:
+Y para el sistema completo con recarga en caliente:
 
 ```
-make dev        # desde el sombrilla
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ```
-
-Son los dos modos que pide el capitulo 8 (Guideline 4): un servicio suelto o
-un subsistema entero, y los dos igual de faciles.

@@ -15,19 +15,20 @@ Esto cumple RNF-16 y deja disponible:
 
 | Dirección | Qué es |
 |---|---|
-| http://localhost:8080 | La aplicación (fotógrafo y cliente) |
-| http://localhost:3000/docs | Contrato OpenAPI del gateway (RNF-13) |
-| http://localhost:3001/docs … 3006/docs | Contrato de cada microservicio |
+| **http://localhost:9080** | **La aplicación (fotógrafo y cliente)**. Todo entra por aquí, a través de Traefik |
+| http://localhost:8081 | Panel de Traefik: qué rutas hay y si su destino responde |
+| http://localhost:9080/docs | Contrato OpenAPI del gateway (RNF-13) |
+| http://localhost:3001/docs … 3006/docs | Contrato de cada microservicio, por su puerto directo (solo para depurar) |
 | http://localhost:8025 | Bandeja de correo de prueba (Mailpit) |
 | http://localhost:15672 | Panel de RabbitMQ (`galeria` / `galeria`) |
 | http://localhost:9001 | Consola del almacén de archivos (`galeriaprivada` / `galeriaprivada2026`) |
 
-La primera vez tarda, porque compila siete imágenes de Node y crea las bases de
-datos.
+La primera vez tarda bastante: compila seis imágenes de Node, una de Go, y crea
+las bases de datos.
 
 ## Recorrido para la demostración
 
-1. Entrar a http://localhost:8080, crear una cuenta y acceder con ella.
+1. Entrar a http://localhost:9080, crear una cuenta y acceder con ella.
 2. Crear una sesión con su nombre, los datos del cliente y el límite de fotos.
 3. Subir varias fotos. Aparecen como *Generando miniatura…* y pasan a mostrarse
    solas: el procesamiento va en segundo plano (RNF-08).

@@ -101,7 +101,7 @@ services:
 
   # Base de datos de ms-pagos. Es documental y no relacional a proposito:
   # persistencia poliglota, cada servicio elige el motor que le conviene
-  # (capitulo 8, Guideline 3 y Guideline 5).
+  #.
   mongodb:
     image: mongo:7
     # --quiet: sin esto MongoDB escribe una linea por cada conexion que se abre
@@ -231,7 +231,7 @@ services:
       mailpit: { condition: service_started }
     restart: unless-stopped
 
-  # Unico servicio en Go y sobre MongoDB (capitulo 8, Guideline 3).
+  # Unico servicio en Go y sobre MongoDB.
   ms-pagos:
     build:
       context: ./services/ms-pagos

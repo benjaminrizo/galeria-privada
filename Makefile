@@ -1,6 +1,6 @@
 # Repositorio sombrilla: targets del SISTEMA COMPLETO.
 # Cada componente tiene ademas su propio Makefile con los mismos nombres
-# (capitulo 8, Guideline 10).
+#.
 .PHONY: start dev stop build test lint clean logs ps health migrate clonar contratos help
 .DEFAULT_GOAL := help
 

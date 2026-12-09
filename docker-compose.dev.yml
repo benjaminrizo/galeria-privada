@@ -1,4 +1,4 @@
-# Entorno de DESARROLLO (capítulo 8, Guideline 6).
+# Entorno de DESARROLLO.
 #
 # Cambia la imagen de producción por la de construcción y monta el código
 # fuente dentro de los contenedores: se edita en el host y se ejecuta en el

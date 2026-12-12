@@ -1,0 +1,24 @@
+meta {
+  name: G-12 Abrir galería
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/c/{{codigo}}
+  body: none
+  auth: none
+}
+
+params:query {
+  pagina: 1
+}
+
+script:post-response {
+  const f = (res.body.fotos || [])[0];
+  if (f && f.id) bru.setEnvVar("fotoId", f.id);
+}
+
+docs {
+  Guarda la primera foto en `fotoId`. 403 GALERIA_NO_DISPONIBLE, 404 GALERIA_NO_ENCONTRADA.
+}

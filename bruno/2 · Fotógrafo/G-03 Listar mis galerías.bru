@@ -1,0 +1,15 @@
+meta {
+  name: G-03 Listar mis galerías
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/galerias
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

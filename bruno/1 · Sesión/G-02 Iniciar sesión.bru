@@ -1,0 +1,26 @@
+meta {
+  name: G-02 Iniciar sesión
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "laura@example.com",
+    "password": "unaClaveSegura"
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("token", res.body.token);
+}
+
+docs {
+  Guarda el token en la variable `token`. 401 CREDENCIALES_INVALIDAS.
+}

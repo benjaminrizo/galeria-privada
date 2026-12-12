@@ -1,0 +1,15 @@
+meta {
+  name: Health (readiness)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+docs {
+  Además alcanza a los servicios del MVP. 503 NO_LISTO si alguno falla.
+}

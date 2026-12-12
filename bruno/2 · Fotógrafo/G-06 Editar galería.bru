@@ -1,0 +1,26 @@
+meta {
+  name: G-06 Editar galería
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Sesión de grado · Laura (final)",
+    "limiteIncluido": 25
+  }
+}
+
+docs {
+  Ambos campos son opcionales. 409 LIMITE_MENOR_A_SELECCION si el límite queda bajo lo ya marcado.
+}

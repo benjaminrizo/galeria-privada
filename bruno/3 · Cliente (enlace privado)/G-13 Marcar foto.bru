@@ -1,0 +1,15 @@
+meta {
+  name: G-13 Marcar foto
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/c/{{codigo}}/seleccion/fotos/{{fotoId}}
+  body: none
+  auth: none
+}
+
+docs {
+  409 LIMITE_ALCANZADO o SELECCION_ENVIADA. `fotoId` debe ser un UUID.
+}

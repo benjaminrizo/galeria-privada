@@ -1,0 +1,34 @@
+meta {
+  name: G-04 Crear galería
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/galerias
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Sesión de grado · Laura",
+    "clienteNombre": "Laura Gómez",
+    "clienteCorreo": "laura@example.com",
+    "limiteIncluido": 20
+  }
+}
+
+script:post-response {
+  const g = res.body.galeria || {};
+  if (g.id) bru.setEnvVar("galeriaId", g.id);
+  if (res.body.codigoAcceso) bru.setEnvVar("codigo", res.body.codigoAcceso);
+}
+
+docs {
+  Crea la galería y su enlace. Guarda `galeriaId` y `codigo`.
+}

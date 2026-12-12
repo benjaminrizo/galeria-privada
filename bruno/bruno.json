@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Galería Privada · Gateway",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

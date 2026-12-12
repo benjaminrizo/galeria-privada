@@ -1,0 +1,23 @@
+meta {
+  name: G-01 Registrar fotógrafo
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/auth/registro
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Laura Gómez",
+    "correo": "laura@example.com",
+    "password": "unaClaveSegura"
+  }
+}
+
+docs {
+  Contraseña de mínimo 8 caracteres. 409 CORREO_DUPLICADO si el correo ya existe.
+}

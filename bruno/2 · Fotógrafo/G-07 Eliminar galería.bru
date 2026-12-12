@@ -1,0 +1,19 @@
+meta {
+  name: G-07 Eliminar galería
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Responde 204.
+}

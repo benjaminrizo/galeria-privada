@@ -1,0 +1,19 @@
+meta {
+  name: G-09 Publicar galería
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}/publicacion
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Avisa al cliente por correo (ver Mailpit en http://localhost:8025). 409 ESTADO_INVALIDO, 422 SIN_FOTOS.
+}

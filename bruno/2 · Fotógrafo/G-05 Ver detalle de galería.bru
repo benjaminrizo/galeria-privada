@@ -1,0 +1,25 @@
+meta {
+  name: G-05 Ver detalle de galería
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+script:post-response {
+  if (res.body.codigoAcceso) bru.setEnvVar("codigo", res.body.codigoAcceso);
+  const f = (res.body.fotos || [])[0];
+  if (f && f.id) bru.setEnvVar("fotoId", f.id);
+}
+
+docs {
+  Devuelve galería, enlace, fotos. Guarda `codigo` y la primera foto en `fotoId`.
+}

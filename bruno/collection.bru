@@ -1,0 +1,10 @@
+docs {
+  # Galería Privada · Gateway
+
+  1. Elige el entorno **local** (arriba a la derecha). Usa Traefik en el puerto 9080; **gateway-directo** apunta al 3000.
+  2. Carpeta *1 · Sesión*: ejecuta **Registrar** (una vez) y luego **Login**. El token se guarda solo.
+  3. Carpeta *2 · Fotógrafo*: **Crear galería** guarda `galeriaId` y `codigo`. Sube fotos y publica.
+  4. Carpeta *3 · Cliente*: usa `codigo` (del enlace privado) y `fotoId` (se guarda al ver el detalle o abrir la galería).
+
+  Variables: baseUrl, token, galeriaId, codigo, fotoId. Se actualizan solas.
+}

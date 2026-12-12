@@ -1,0 +1,21 @@
+meta {
+  name: G-17 Pedir fotos extra (pago simulado)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/c/{{codigo}}/pedidos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "cantidad": 3
+  }
+}
+
+docs {
+  409 PRECIO_NO_DEFINIDO si el fotógrafo no fijó precio (G-11).
+}

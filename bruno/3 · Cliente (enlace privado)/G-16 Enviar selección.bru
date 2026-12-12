@@ -1,0 +1,15 @@
+meta {
+  name: G-16 Enviar selección
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/c/{{codigo}}/seleccion/envio
+  body: none
+  auth: none
+}
+
+docs {
+  Avisa al fotógrafo. 422 SELECCION_VACIA, 409 SELECCION_ENVIADA.
+}

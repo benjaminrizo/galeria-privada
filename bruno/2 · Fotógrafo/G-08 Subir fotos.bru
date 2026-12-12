@@ -1,0 +1,23 @@
+meta {
+  name: G-08 Subir fotos
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}/fotos
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:multipart-form {
+  archivos: @file(C:/ruta/a/tu/foto1.jpg)
+}
+
+docs {
+  Cambia la ruta de `archivos` por tus fotos. Para varias, duplica la línea. Responde 202; las miniaturas se generan en segundo plano.
+}

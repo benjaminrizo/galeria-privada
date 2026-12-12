@@ -1,0 +1,21 @@
+meta {
+  name: G-15 Guardar comentario de retoque
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/c/{{codigo}}/seleccion/fotos/{{fotoId}}/comentario
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "comentario": "Aclarar un poco la piel y recortar el fondo de la derecha."
+  }
+}
+
+docs {
+  La foto debe estar marcada (409 FOTO_NO_MARCADA).
+}

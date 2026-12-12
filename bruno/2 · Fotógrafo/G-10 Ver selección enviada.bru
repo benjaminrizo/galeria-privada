@@ -1,0 +1,15 @@
+meta {
+  name: G-10 Ver selección enviada
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}/seleccion
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

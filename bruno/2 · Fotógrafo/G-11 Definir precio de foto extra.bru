@@ -1,0 +1,21 @@
+meta {
+  name: G-11 Definir precio de foto extra
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/api/galerias/{{galeriaId}}/precio-foto-extra
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "precio": 15000
+  }
+}
